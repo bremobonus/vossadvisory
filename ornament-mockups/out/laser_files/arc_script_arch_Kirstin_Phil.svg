@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100mm" height="100mm" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fff"/><defs><path id="p5" d="M41.4 304.5 A165 165 0 0 1 358.6 304.5"/></defs><text font-family="Sacramento" font-size="60" fill="#000"><textPath xlink:href="#p5" startOffset="46.4">Kirstin &amp; Phil</textPath></text><g transform="translate(164.7 232.0) scale(0.588)"><g stroke="#000" stroke-linecap="round" fill="none">
+      <path d="M40 32 L40 62" stroke-width="13"/>
+      <path d="M40 62 L29 96 M40 62 L54 93" stroke-width="9"/>
+      <path d="M29 96 L22 97 M54 93 L61 96" stroke-width="7"/>
+      <path d="M40 38 L27 58 M40 38 L60 54" stroke-width="7"/>
+      <path d="M80 62 L80 80" stroke-width="12"/>
+      <path d="M80 80 L74 98 M80 80 L87 97" stroke-width="7"/>
+      <path d="M80 64 L62 55 M80 64 L91 74" stroke-width="6"/>
+    </g><g fill="#000"><circle cx="40" cy="17" r="12"/><circle cx="80" cy="50" r="10"/>
+      <path d="M28 10 Q40 0 52 10 Q46 6 40 7 Q34 6 28 10 Z"/>
+      <path d="M74 44 Q80 37 86 44 Q82 40 80 41 Z"/></g>
+    <path d="M0 101 L120 101" stroke="#000" stroke-width="2.5"/></g></svg>

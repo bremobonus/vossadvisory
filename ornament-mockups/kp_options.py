@@ -54,7 +54,7 @@ def tent():
 
 OPTIONS = [
     ("Current · boy and toddler", R.child_and_baby(), (100, 84)),
-    ("Little house with a heart", house_heart(), (96, 80)),
+    ("Little house with a heart", house_heart(), (92, 76), 196),
     ("Family of four", family_four(), (130, 86)),
     ("Tent", tent(), (118, 66)),
 ]
@@ -62,8 +62,8 @@ OPTIONS = [
 if __name__ == "__main__":
     R.STYLE.update({"fam": "Sacramento", "stroke": 2.4, "track": 0, "size": None, "comp": 0.6, "cap_gap": 0})
     tiles, labels = [], []
-    for i, (name, sym, box) in enumerate(OPTIONS):
-        sv = R.arc_design("Kirstin", "Phil", sym, box)
+    for i, (name, sym, box, *cy) in enumerate(OPTIONS):
+        sv = R.arc_design("Kirstin", "Phil", sym, box, *cy)
         (S.LASER / f"kirstin_phil_{i + 1:02d}_{S.slug(name)}.svg").write_text(sv)
         tiles.append(S.ornament(sv, seed=640 + i))
         labels.append(f"{i + 1} · {name}")

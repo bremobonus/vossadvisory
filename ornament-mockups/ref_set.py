@@ -183,8 +183,8 @@ def clear_arc(text, r, y_ref, smile=False):
     return "".join(out)
 
 
-def arc_design(a, b, sym, box):
-    return S.svg_wrap(clear_arc(a, 160, 128) + S.place(sym, cy=210, max_w=box[0], max_h=box[1])
+def arc_design(a, b, sym, box, cy=210):
+    return S.svg_wrap(clear_arc(a, 160, 128) + S.place(sym, cy=cy, max_w=box[0], max_h=box[1])
                       + clear_arc(b, 190, 318, smile=True))
 
 

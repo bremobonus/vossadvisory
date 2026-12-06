@@ -232,8 +232,10 @@ def place(sym, cx=200, cy=196, max_w=230, max_h=108):
     return f'<g transform="translate({cx - w * s / 2:.1f} {cy - h * s / 2:.1f}) scale({s:.3f})">{g}</g>'
 
 
-def couple_svg(a, b, sym, year=True):
-    parts = [name_text(a, 118), place(sym), name_text(b, 300)]
+def couple_svg(a, b, sym, year=False):
+    """Big names top and bottom, small symbol accent between them."""
+    parts = [name_text(a, 148, max_w=290, size=94), place(sym, cy=210, max_w=124, max_h=48),
+             name_text(b, 314, max_w=290, size=94)]
     if year:
         parts.append(f'<text x="200" y="338" text-anchor="middle" font-family="Playfair Display" '
                      f'font-size="17" letter-spacing="3" fill="{B}">{YEAR}</text>')
@@ -243,6 +245,24 @@ def couple_svg(a, b, sym, year=True):
 def svg_wrap(body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 400 400">'
             f'<rect width="400" height="400" fill="{W}"/>{body}</svg>')
+
+
+# ================================================================== split monogram
+def monogram_svg(name="Hofstee", letter="H", tilt=-7, serif="Playfair Display", weight="400",
+                 band_h=64, size=300):
+    """Big serif initial, broken by a band carrying the name in script (split monogram)."""
+    cap = 0.71 * size
+    base = 200 + cap / 2
+    nm = name_text(name, 0, max_w=300, size=96)
+    nm = nm.replace('y="0"', 'y="22"')
+    return svg_wrap(
+        f'<text x="200" y="{base:.0f}" text-anchor="middle" font-family="{serif}" font-weight="{weight}" '
+        f'font-size="{size}" fill="{B}">{letter}</text>'
+        f'<g transform="rotate({tilt} 200 200)">'
+        f'<rect x="-50" y="{200 - band_h / 2}" width="500" height="{band_h}" fill="{W}"/>'
+        f'<line x1="{70}" y1="{200 - band_h / 2 + 6}" x2="{340}" y2="{200 - band_h / 2 + 6}" stroke="{B}" stroke-width="3"/>'
+        f'<line x1="{60}" y1="{200 + band_h / 2 - 6}" x2="{330}" y2="{200 + band_h / 2 - 6}" stroke="{B}" stroke-width="3"/>'
+        f'<g transform="translate(0 {200 - 10})">{nm}</g></g>')
 
 
 # ================================================================== crest
@@ -399,10 +419,10 @@ if __name__ == "__main__":
         (LASER / f"symbol_{slug(a)}_{slug(b)}.svg").write_text(sv)
         tiles.append(ornament(sv, seed=100 + i))
         labels.append(f"{a} & {b} · {what}")
-    cr = crest_heraldic()
-    (LASER / "crest_hofstee_heraldic.svg").write_text(cr)
+    cr = monogram_svg()
+    (LASER / "monogram_hofstee.svg").write_text(cr)
     tiles.append(ornament(cr, seed=110))
-    labels.append("Hofstee · family crest")
+    labels.append("Hofstee · split monogram")
     K.sheet(tiles, labels, "09_symbols_full_set.jpg", "Names with symbols — full set")
 
     dogs = [("Sitting dog", dog_sitting()), ("Dog head, line", dog_head_line()),
@@ -424,4 +444,13 @@ if __name__ == "__main__":
         t3.append(ornament(sv, seed=130 + i))
         l3.append(f"{i + 1} · {name}")
     K.sheet(t3, l3, "11_hofstee_crest_options.jpg", "Hofstee family crest — options")
+    monos = [("Tilted, classic serif", monogram_svg()),
+             ("Straight band", monogram_svg(tilt=0)),
+             ("Tilted, Roman capital", monogram_svg(serif="Cinzel", weight="700", size=280))]
+    t4, l4 = [], []
+    for i, (name, sv) in enumerate(monos):
+        (LASER / f"monogram_hofstee_{slug(name)}.svg").write_text(sv)
+        t4.append(ornament(sv, seed=140 + i))
+        l4.append(f"{i + 1} · {name}")
+    K.sheet(t4, l4, "12_hofstee_monogram_options.jpg", "Hofstee split monogram — options")
     print("done")

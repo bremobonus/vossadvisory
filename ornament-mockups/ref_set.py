@@ -130,7 +130,7 @@ def thick(el):
 STYLE = {"fam": "Sacramento", "stroke": 2.4, "track": 3, "size": None}
 
 
-def script_arc(text, r, y_ref, smile=False, size=None):
+def script_arc(text, r, y_ref, smile=False, size=None, parts=False, gap=None):
     """Script letters placed one by one along an arc.
     Spacing is measured at mid-letter height, so on the lower (smile) curve the letter tops
     don't crowd together and the capitals' swashes don't collide."""
@@ -138,7 +138,7 @@ def script_arc(text, r, y_ref, smile=False, size=None):
     fam, track = STYLE["fam"], STYLE["track"]
     size = size or STYLE["size"] or ASIZE
     f = T.font(fam, size)
-    cap = STYLE.get("cap_gap", 0) if smile else 0
+    cap = (STYLE.get("cap_gap", 0) if smile else 0) if gap is None else gap
     adv = [f.getlength(text[:i]) + track * i + (cap if i >= 1 else 0) for i in range(len(text) + 1)]
     total = adv[-1] - track
     comp = STYLE.get("comp", 1.0)
@@ -159,12 +159,33 @@ def script_arc(text, r, y_ref, smile=False, size=None):
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
         out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-family="{fam}" font-size="{size}" {st} '
                    f'transform="rotate({rot:.2f} {x:.1f} {y:.1f})">{ch}</text>')
+    return out if parts else "".join(out)
+
+
+def _mask(body, px=800):
+    import io
+    import cairosvg
+    import numpy as np
+    from PIL import Image
+    png = cairosvg.svg2png(bytestring=S.svg_wrap(body).encode(), output_width=px, output_height=px)
+    return np.asarray(Image.open(io.BytesIO(png)).convert("L")) < 128
+
+
+def clear_arc(text, r, y_ref, smile=False):
+    """Same layout, but if the capital's flourish touches the next letters, push the rest of the
+    word along the arc just far enough that nothing touches (lowercase joins are left alone)."""
+    from scipy import ndimage as ndi
+    for g in range(0, 40, 2):
+        out = script_arc(text, r, y_ref, smile, parts=True, gap=g)
+        capm = ndi.binary_dilation(_mask(out[0]), iterations=4)
+        if not (capm & _mask("".join(out[1:]))).any():
+            return "".join(out)
     return "".join(out)
 
 
 def arc_design(a, b, sym, box):
-    return S.svg_wrap(script_arc(a, 160, 128) + S.place(sym, cy=210, max_w=box[0], max_h=box[1])
-                      + script_arc(b, 210, 318, smile=True))
+    return S.svg_wrap(clear_arc(a, 160, 128) + S.place(sym, cy=210, max_w=box[0], max_h=box[1])
+                      + clear_arc(b, 190, 318, smile=True))
 
 
 def arc_design_old(a, b, sym, box):
@@ -179,10 +200,8 @@ def design(a, b, sym, box):
 
 
 if __name__ == "__main__":
-    SETS = [({"fam": "Sacramento", "stroke": 2.4, "track": 3, "size": None}, "refstyle_arc", "29_set_reference_style_arced.jpg",
-             "Arched names · small silhouettes (spacing fixed)"),
-            ({"fam": "Satisfy", "stroke": 0.8, "track": 0, "size": 68, "comp": 0.15, "cap_gap": 7}, "refstyle_arc_satisfy", "31_set_arced_satisfy.jpg",
-             "Arched names · cleaner script (Satisfy)")]
+    SETS = [({"fam": "Sacramento", "stroke": 2.4, "track": 0, "size": None, "comp": 0.6, "cap_gap": 0},
+             "refstyle_arc", "32_set_arced_original_font_fixed.jpg", "Original handwriting · arched · no overlaps")]
     for style, key, fname, title in SETS:
         STYLE.update(style)
         tiles, labels = [], []

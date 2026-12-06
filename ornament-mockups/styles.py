@@ -23,6 +23,8 @@ FILES = {
     "Parisienne": "Parisienne-Regular.ttf", "Alex Brush": "AlexBrush-Regular.ttf",
     "Lobster": "Lobster-Regular.ttf", "Cinzel": "Cinzel.ttf", "Allura": "Allura.ttf",
     "Playfair Display": "PlayfairDisplay.ttf", "Satisfy": "Satisfy-Regular.ttf", "Arizonia": "Arizonia-Regular.ttf",
+    "Playfair Display Italic": "PlayfairDisplay-Italic.ttf", "Cormorant Upright": "CormorantGaramond-Regular.ttf",
+    "Cinzel Decorative": "CinzelDecorative-Regular.ttf", "Marcellus": "Marcellus-Regular.ttf",
 }
 _cache = {}
 

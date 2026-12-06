@@ -22,7 +22,7 @@ FILES = {
     "Josefin Sans": "JosefinSans.ttf", "Kaushan Script": "KaushanScript-Regular.ttf",
     "Parisienne": "Parisienne-Regular.ttf", "Alex Brush": "AlexBrush-Regular.ttf",
     "Lobster": "Lobster-Regular.ttf", "Cinzel": "Cinzel.ttf", "Allura": "Allura.ttf",
-    "Playfair Display": "PlayfairDisplay.ttf", "Satisfy": "Satisfy-Regular.ttf",
+    "Playfair Display": "PlayfairDisplay.ttf", "Satisfy": "Satisfy-Regular.ttf", "Arizonia": "Arizonia-Regular.ttf",
 }
 _cache = {}
 

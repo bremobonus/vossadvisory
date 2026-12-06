@@ -17,8 +17,8 @@ import mono12 as M  # noqa: E402
 B, W = S.B, S.W
 
 
-def formal(script="Great Vibes", serif="Playfair Display", weight=None, size=330, gap=62, name_h=118,
-           name_w=272, double=False, line_w=2.2, overhang=30, knock=7):
+def formal(script="Great Vibes", serif="Playfair Display", weight=None, size=340, gap=100, name_h=None,
+           name_w=None, double=False, line_w=2.2, overhang=30, knock=7):
     letter, _ = M.big_letter(serif, size, weight)
     x0, _, x1, _ = T.bbox("H", serif, size)
     lx0, lx1 = 200 - (x1 - x0) / 2 - overhang, 200 + (x1 - x0) / 2 + overhang
@@ -27,9 +27,12 @@ def formal(script="Great Vibes", serif="Playfair Display", weight=None, size=330
     for y in (top, bot):
         ln += f'<line x1="{lx0:.1f}" y1="{y:.1f}" x2="{lx1:.1f}" y2="{y:.1f}" stroke="{B}" stroke-width="{line_w}"/>'
     if double:
-        for y in (top - 6, bot + 6):
-            ln += f'<line x1="{lx0 + 14:.1f}" y1="{y:.1f}" x2="{lx1 - 14:.1f}" y2="{y:.1f}" stroke="{B}" stroke-width="{line_w * 0.55:.2f}"/>'
-    name = T.txt("Hofstee", script, 200, 200, name_w, name_h, size=220)
+        for y in (top + 6, bot - 6):
+            ln += f'<line x1="{lx0 + 14:.1f}" y1="{y:.1f}" x2="{lx1 - 14:.1f}" y2="{y:.1f}" stroke="{B}" stroke-width="{line_w * 0.5:.2f}"/>'
+    pad = 7 + (6 if double else 0)
+    nh = gap - 2 * pad                       # whole word, loops and tails included, sits between the lines
+    nw = (lx1 - lx0) - 24                    # and never runs past the ends of the lines
+    name = T.txt("Hofstee", script, 200, 200, nw, nh, size=220)
     # white halo under the script: it may cross the lines and the H, but always cleanly
     halo = name.replace(f'fill="{B}"', f'fill="{W}" stroke="{W}" stroke-width="{knock}" stroke-linejoin="round"')
     body = letter + f'<rect x="0" y="{top:.1f}" width="400" height="{gap}" fill="{W}"/>' + ln + halo + name
@@ -38,13 +41,13 @@ def formal(script="Great Vibes", serif="Playfair Display", weight=None, size=330
 
 VERSIONS = [
     ("1 · Great Vibes · classic", formal()),
-    ("2 · Pinyon Script · copperplate", formal(script="Pinyon Script", name_h=112)),
+    ("2 · Pinyon Script · copperplate", formal(script="Pinyon Script")),
     ("3 · Great Vibes · double rules", formal(double=True)),
-    ("4 · Alex Brush · flowing", formal(script="Alex Brush", name_h=100)),
-    ("5 · Parisienne · soft", formal(script="Parisienne", name_h=104)),
-    ("6 · Roman H · Great Vibes", formal(serif="Cinzel", weight="700", size=300)),
-    ("7 · Didone H · Pinyon Script", formal(serif="Abril Fatface", script="Pinyon Script", size=310, name_h=112)),
-    ("8 · Allura · refined", formal(script="Allura", name_h=108)),
+    ("4 · Alex Brush · flowing", formal(script="Alex Brush")),
+    ("5 · Parisienne · soft", formal(script="Parisienne")),
+    ("6 · Roman H · Great Vibes", formal(serif="Cinzel", weight="700", size=310)),
+    ("7 · Didone H · Pinyon Script", formal(serif="Abril Fatface", script="Pinyon Script", size=310)),
+    ("8 · Allura · refined", formal(script="Allura")),
 ]
 
 if __name__ == "__main__":

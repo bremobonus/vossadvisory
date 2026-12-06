@@ -407,11 +407,11 @@ def slug(s):
 
 if __name__ == "__main__":
     couples = [
-        ("Amos", "Lauren", dog_sitting(), "dog"),
-        ("Mark", "Grace", truck_trailer(), "truck & teardrop trailer"),
+        ("Lauren", "Amos", dog_sitting(), "dog"),
+        ("Grace", "Mark", truck_trailer(), "truck & teardrop trailer"),
         ("Jill", "Chris", two_hummingbirds(), "hummingbirds"),
         ("Beth", "Alborz", pickleball_soccer(), "pickleball & soccer"),
-        ("Kirsten", "Phil", boy_and_baby(), "boy & baby"),
+        ("Kirstin", "Phil", boy_and_baby(), "boy & baby"),
     ]
     tiles, labels = [], []
     for i, (a, b, sym, what) in enumerate(couples):
@@ -419,7 +419,8 @@ if __name__ == "__main__":
         (LASER / f"symbol_{slug(a)}_{slug(b)}.svg").write_text(sv)
         tiles.append(ornament(sv, seed=100 + i))
         labels.append(f"{a} & {b} · {what}")
-    cr = monogram_svg()
+    from styles import monogram
+    cr = monogram()
     (LASER / "monogram_hofstee.svg").write_text(cr)
     tiles.append(ornament(cr, seed=110))
     labels.append("Hofstee · split monogram")
@@ -430,11 +431,11 @@ if __name__ == "__main__":
             ("Paw in heart", paw_heart()), ("Bone & paw", bone_paw())]
     t2, l2 = [], []
     for i, (name, sym) in enumerate(dogs):
-        sv = couple_svg("Amos", "Lauren", sym)
-        (LASER / f"symbol_Amos_Lauren_{slug(name)}.svg").write_text(sv)
+        sv = couple_svg("Lauren", "Amos", sym)
+        (LASER / f"symbol_Lauren_Amos_{slug(name)}.svg").write_text(sv)
         t2.append(ornament(sv, seed=120 + i))
         l2.append(f"{i + 1} · {name}")
-    K.sheet(t2, l2, "10_amos_lauren_dog_options.jpg", "Amos & Lauren — dog symbol options")
+    K.sheet(t2, l2, "10_amos_lauren_dog_options.jpg", "Lauren & Amos — dog symbol options")
 
     crests = [("Helm & laurel", crest_heraldic()), ("Round seal", crest_seal()),
               ("Crossed swords", crest_swords())]

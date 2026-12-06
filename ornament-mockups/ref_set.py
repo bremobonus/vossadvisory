@@ -77,20 +77,26 @@ def paddles():
 
 
 def child_and_baby():
-    """Older child walking, holding a toddler's hand (solid silhouette, no ground line)."""
+    """A young boy (hair, t-shirt, shorts, sneakers) walking hand in hand with a toddler in a onesie."""
     L = lambda x1, y1, x2, y2, w: (f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{B}" '
                                    f'stroke-width="{w}" stroke-linecap="round"/>')
-    g = (f'<circle cx="42" cy="17" r="15" fill="{B}"/>'
-         f'<path d="M26 40 Q26 33 34 33 L50 33 Q58 33 58 40 L56 84 Q56 88 52 88 L32 88 Q28 88 28 84 Z" fill="{B}"/>'
-         + L(29, 40, 22, 80, 10) + L(55, 40, 82, 92, 10)
-         + L(36, 86, 26, 138, 13) + L(48, 86, 60, 138, 13)
-         + f'<ellipse cx="22" cy="142" rx="10" ry="5" fill="{B}"/><ellipse cx="65" cy="142" rx="10" ry="5" fill="{B}"/>'
-         f'<circle cx="98" cy="78" r="12" fill="{B}"/>'
-         f'<ellipse cx="98" cy="108" rx="13" ry="18" fill="{B}"/>'
-         + L(88, 100, 83, 92, 8) + L(108, 100, 113, 116, 7)
-         + L(93, 120, 90, 140, 9) + L(103, 120, 107, 140, 9)
-         + f'<ellipse cx="88" cy="143" rx="7" ry="4" fill="{B}"/><ellipse cx="109" cy="143" rx="7" ry="4" fill="{B}"/>')
-    return g, 124, 148
+    boy = (f'<circle cx="36" cy="21" r="16" fill="{B}"/>'
+           f'<path d="M19 18 Q20 2 38 3 Q52 3 54 16 Q46 10 40 12 Q30 8 19 18 Z" fill="{B}"/>'
+           f'<path d="M46 4 Q52 0 50 8 Z" fill="{B}"/>'
+           f'<rect x="31" y="34" width="10" height="8" fill="{B}"/>'
+           f'<path d="M21 42 Q36 37 51 42 L59 55 L52 59 L50 56 L50 86 L22 86 L22 56 L20 59 L13 55 Z" fill="{B}"/>'
+           + L(17, 56, 13, 82, 8) + L(55, 57, 75, 86, 8)
+           + f'<path d="M22 85 L50 85 L52 106 L39 106 L36 96 L33 106 L20 106 Z" fill="{B}"/>'
+           + L(28, 104, 21, 138, 10) + L(44, 104, 52, 136, 10)
+           + f'<path d="M12 137 Q14 132 26 135 L30 141 Q30 145 24 145 L13 145 Q10 142 12 137 Z" fill="{B}"/>'
+           f'<path d="M46 134 Q50 130 60 134 L65 139 Q65 143 59 143 L48 143 Q45 139 46 134 Z" fill="{B}"/>')
+    tod = (f'<circle cx="91" cy="80" r="13" fill="{B}"/>'
+           f'<path d="M86 66 Q92 60 96 67 Q91 64 86 66 Z" fill="{B}"/>'
+           f'<path d="M80 95 Q91 89 102 95 L107 121 Q91 130 75 121 Z" fill="{B}"/>'
+           + L(80, 98, 76, 88, 7) + L(102, 99, 107, 115, 7)
+           + L(85, 123, 83, 141, 9) + L(97, 123, 100, 141, 9)
+           + f'<ellipse cx="85" cy="145" rx="7" ry="4" fill="{B}"/><ellipse cx="102" cy="145" rx="7" ry="4" fill="{B}"/>')
+    return boy + tod, 112, 150
 
 
 COUPLES = [
@@ -121,35 +127,44 @@ def thick(el):
     return el.replace(f'fill="{B}">', f'fill="{B}" {st}>').replace('<textPath ', f'<textPath fill="{B}" {st} ')
 
 
+STYLE = {"fam": "Sacramento", "stroke": 2.4, "track": 3, "size": None}
+
+
 def script_arc(text, r, y_ref, smile=False, size=None):
-    """Script letters placed one by one along an arc (keeps kerning, allows the bold stroke)."""
+    """Script letters placed one by one along an arc.
+    Spacing is measured at mid-letter height, so on the lower (smile) curve the letter tops
+    don't crowd together and the capitals' swashes don't collide."""
     import math
-    size = size or ASIZE
-    f = T.font(FAM, size)
-    total = f.getlength(text)
+    fam, track = STYLE["fam"], STYLE["track"]
+    size = size or STYLE["size"] or ASIZE
+    f = T.font(fam, size)
+    cap = STYLE.get("cap_gap", 0) if smile else 0
+    adv = [f.getlength(text[:i]) + track * i + (cap if i >= 1 else 0) for i in range(len(text) + 1)]
+    total = adv[-1] - track
+    comp = STYLE.get("comp", 1.0)
+    r_eff = (r - 0.32 * size * comp) if smile else (r + 0.1 * size * comp)
     cx, cy = (200, y_ref + r) if not smile else (200, y_ref - r)
-    st = f'fill="{B}" stroke="{B}" stroke-width="2.4" stroke-linejoin="round"'
+    sw = STYLE["stroke"]
+    st = f'fill="{B}"' + (f' stroke="{B}" stroke-width="{sw}" stroke-linejoin="round"' if sw else "")
     out = []
     for i, ch in enumerate(text):
-        x0 = f.getlength(text[:i])
-        mid = x0 + f.getlength(ch) / 2 - total / 2
-        ang = mid / r
+        mid = adv[i] + f.getlength(ch) / 2 - total / 2
+        ang = mid / r_eff
         if smile:
             a = math.pi / 2 - ang
-            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
             rot = math.degrees(-ang)
         else:
             a = -math.pi / 2 + ang
-            x, y = cx + r * math.cos(a), cy + r * math.sin(a)
             rot = math.degrees(ang)
-        out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-family="{FAM}" font-size="{size}" {st} '
+        x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+        out.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="middle" font-family="{fam}" font-size="{size}" {st} '
                    f'transform="rotate({rot:.2f} {x:.1f} {y:.1f})">{ch}</text>')
     return "".join(out)
 
 
 def arc_design(a, b, sym, box):
-    return S.svg_wrap(script_arc(a, 150, 128) + S.place(sym, cy=210, max_w=box[0], max_h=box[1])
-                      + script_arc(b, 150, 318, smile=True))
+    return S.svg_wrap(script_arc(a, 160, 128) + S.place(sym, cy=210, max_w=box[0], max_h=box[1])
+                      + script_arc(b, 210, 318, smile=True))
 
 
 def arc_design_old(a, b, sym, box):
@@ -164,11 +179,17 @@ def design(a, b, sym, box):
 
 
 if __name__ == "__main__":
-    tiles, labels = [], []
-    for i, (a, b, sym, box) in enumerate(COUPLES):
-        sv = arc_design(a, b, sym, box)
-        (S.LASER / f"refstyle_arc_{a}_{b}.svg").write_text(sv)
-        tiles.append(S.ornament(sv, seed=600 + i))
-        labels.append(f"{a} & {b}")
-    K.sheet(tiles, labels, "29_set_reference_style_arced.jpg", "Arched names · small silhouettes")
+    SETS = [({"fam": "Sacramento", "stroke": 2.4, "track": 3, "size": None}, "refstyle_arc", "29_set_reference_style_arced.jpg",
+             "Arched names · small silhouettes (spacing fixed)"),
+            ({"fam": "Satisfy", "stroke": 0.8, "track": 0, "size": 68, "comp": 0.15, "cap_gap": 7}, "refstyle_arc_satisfy", "31_set_arced_satisfy.jpg",
+             "Arched names · cleaner script (Satisfy)")]
+    for style, key, fname, title in SETS:
+        STYLE.update(style)
+        tiles, labels = [], []
+        for i, (a, b, sym, box) in enumerate(COUPLES):
+            sv = arc_design(a, b, sym, box)
+            (S.LASER / f"{key}_{a}_{b}.svg").write_text(sv)
+            tiles.append(S.ornament(sv, seed=600 + i))
+            labels.append(f"{a} & {b}")
+        K.sheet(tiles, labels, fname, title)
     print("done")

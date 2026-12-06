@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fff"/><text x="200" y="118" text-anchor="middle" font-family="Great Vibes" font-size="58" fill="#000">Amos</text><g transform="translate(149.4 142.0) scale(0.844)"><g fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 52 L16 4 Q40 12 50 30 Q60 27 70 30 Q80 12 104 4 L94 52 Q100 66 88 76 L80 98 Q74 110 60 110 Q46 110 40 98 L32 76 Q20 66 26 52 Z"/>
+      <path d="M24 14 L38 34 M96 14 L82 34" stroke-width="3.5"/>
+      <path d="M36 46 Q44 42 50 46 M70 46 Q76 42 84 46" stroke-width="3.5"/>
+      <path d="M60 94 L60 100 M48 102 Q60 110 72 102"/>
+    </g><g fill="#000"><ellipse cx="44" cy="57" rx="5" ry="5.5"/><ellipse cx="76" cy="57" rx="5" ry="5.5"/>
+      <path d="M47 82 Q60 76 73 82 Q71 94 60 96 Q49 94 47 82 Z"/>
+      <path d="M53 106 Q52 124 60 127 Q68 124 67 106 Z"/></g>
+    <path d="M60 108 L60 120" stroke="#fff" stroke-width="1.8"/></g><text x="200" y="300" text-anchor="middle" font-family="Great Vibes" font-size="58" fill="#000">Lauren</text><text x="200" y="338" text-anchor="middle" font-family="Playfair Display" font-size="17" letter-spacing="3" fill="#000">2026</text></svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 400 400"><rect width="400" height="400" fill="#fff"/><text x="200" y="118" text-anchor="middle" font-family="Great Vibes" font-size="58" fill="#000">Amos</text><g transform="translate(150.2 142.0) scale(0.831)"><path fill="#000" d="M26 52 L14 0 Q40 10 50 28 Q60 25 70 28 Q80 10 106 0 L94 52 Q101 66 89 77 L81 100 Q74 113 60 113 Q46 113 39 100 L31 77 Q19 66 26 52 Z"/>
+      <g fill="#fff"><path d="M22 12 L37 33 L30 40 Z"/><path d="M98 12 L83 33 L90 40 Z"/>
+        <ellipse cx="44" cy="57" rx="7" ry="7"/><ellipse cx="76" cy="57" rx="7" ry="7"/>
+        <path d="M44 74 Q60 68 76 74 L72 98 Q60 106 48 98 Z"/></g>
+      <g fill="#000"><circle cx="45" cy="58" r="4"/><circle cx="77" cy="58" r="4"/>
+        <path d="M49 78 Q60 73 71 78 Q69 89 60 91 Q51 89 49 78 Z"/>
+        <path d="M60 91 L60 97 M52 99 Q60 104 68 99" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <path d="M53 109 Q52 126 60 129 Q68 126 67 109 Z" fill="#000"/></g><text x="200" y="300" text-anchor="middle" font-family="Great Vibes" font-size="58" fill="#000">Lauren</text><text x="200" y="338" text-anchor="middle" font-family="Playfair Display" font-size="17" letter-spacing="3" fill="#000">2026</text></svg>
